@@ -60,6 +60,7 @@ test -w /home/dev/.local/state/agentrinse
     fixture=$(mktemp -d)
     trap 'rm -rf "$fixture"' EXIT
     mkdir -p "$fixture/.claude/debug"
+    printf '%s\n' '{"projects":{}}' > "$fixture/.claude.json"
     echo "fixture" > "$fixture/.claude/debug/session.txt"
     HOME="$fixture" XDG_STATE_HOME="$fixture/state" CLAUDE_CONFIG_DIR="$fixture/.claude" \
         agentrinse audit --home "$fixture" --no-state --providers claude --json |
