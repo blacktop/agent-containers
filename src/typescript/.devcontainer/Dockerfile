@@ -84,7 +84,6 @@ RUN npm install -g \
     chown -R dev:dev ${NPM_CONFIG_PREFIX}
 
 # Setup directories
-RUN install -d -o dev -g dev /home/dev/.config/agentrinse /home/dev/.local/state/agentrinse
 RUN mkdir -p /workspace /home/dev/.claude /home/dev/.codex /home/dev/.gemini /home/dev/.cache /home/dev/.npm /home/dev/.pnpm-store && \
     chown -R dev:dev /workspace /home/dev/.claude /home/dev/.codex /home/dev/.gemini /home/dev/.cache /home/dev/.npm /home/dev/.pnpm-store
 
@@ -282,7 +281,7 @@ USER dev
 WORKDIR /home/dev
 
 # Setup fish with fisher and hydro
-RUN mkdir -p ~/.config/fish/functions ~/.config/fish/conf.d
+RUN mkdir -p ~/.config/fish/functions ~/.config/fish/conf.d ~/.config/agentrinse ~/.local/state/agentrinse
 
 # Install fisher (fish plugin manager)
 RUN curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish \
