@@ -53,6 +53,8 @@ fi
 echo "PASS: gemini CLI available"
 
 # Exercise the installed CLI with a temporary home so host mounts stay private.
+test -w /home/dev/.config/agentrinse
+test -w /home/dev/.local/state/agentrinse
 (
     set -o pipefail
     fixture=$(mktemp -d)

@@ -25,6 +25,8 @@
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
   "mounts": [
     "source=agent-claude-config-${devcontainerId},target=/home/dev/.claude,type=volume",
+    "source=agent-agentrinse-config-${devcontainerId},target=/home/dev/.config/agentrinse,type=volume",
+    "source=agent-agentrinse-state-${devcontainerId},target=/home/dev/.local/state/agentrinse,type=volume",
     "source=${localEnv:HOME}/.gitignore_global,target=/home/dev/.gitignore_global,type=bind,consistency=cached,readonly",
     "source=${localEnv:HOME}/.codex,target=/home/dev/.codex,type=bind,consistency=cached",
     "source=${localEnv:HOME}/.gemini,target=/home/dev/.gemini,type=bind,consistency=cached",
