@@ -117,7 +117,7 @@ jobs:
 
           # Ensure host-mounted paths exist for devcontainer.json bind mounts in CI.
           mkdir -p /home/runner/.claude /home/runner/.codex /home/runner/.gemini
-          touch /home/runner/.claude.json
+          touch /home/runner/.claude.json /home/runner/.gitignore_global
           git -C "src/${template_id}" init
 
           echo "Building dev container"
