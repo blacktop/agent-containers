@@ -75,6 +75,7 @@ RUN npm install -g \
     @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
     @openai/codex \
     @google/gemini-cli \
+    agentrinse@1.4.0 \
     typescript \
     ts-node \
     pnpm \
@@ -280,7 +281,7 @@ USER dev
 WORKDIR /home/dev
 
 # Setup fish with fisher and hydro
-RUN mkdir -p ~/.config/fish/functions ~/.config/fish/conf.d
+RUN mkdir -p ~/.config/fish/functions ~/.config/fish/conf.d ~/.config/agentrinse ~/.local/state/agentrinse
 
 # Install fisher (fish plugin manager)
 RUN curl -sL https://raw.githubusercontent.com/jorgebucaran/fisher/main/functions/fisher.fish \
