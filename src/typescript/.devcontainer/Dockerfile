@@ -75,6 +75,7 @@ RUN npm install -g \
     @anthropic-ai/claude-code@${CLAUDE_CODE_VERSION} \
     @openai/codex \
     @google/gemini-cli \
+    agentrinse@1.4.0 \
     typescript \
     ts-node \
     pnpm \

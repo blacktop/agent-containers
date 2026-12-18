@@ -52,6 +52,20 @@ if ! command -v gemini &>/dev/null; then
 fi
 echo "PASS: gemini CLI available"
 
+# Exercise the installed CLI with a temporary home so host mounts stay private.
+(
+    set -o pipefail
+    fixture=$(mktemp -d)
+    trap 'rm -rf "$fixture"' EXIT
+    mkdir -p "$fixture/.claude/debug"
+    echo "fixture" > "$fixture/.claude/debug/session.txt"
+    HOME="$fixture" XDG_STATE_HOME="$fixture/state" CLAUDE_CONFIG_DIR="$fixture/.claude" \
+        agentrinse audit --home "$fixture" --no-state --providers claude --json |
+        jq -e '.status == "ok" and any(.data.findings[]; .resource.adapter == "claude")' >/dev/null
+    test ! -e "$fixture/state"
+)
+echo "PASS: AgentRinse audited Claude state"
+
 # Check fish shell
 if ! command -v fish &>/dev/null; then
     echo "FAIL: fish not found"
